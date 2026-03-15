@@ -20,7 +20,9 @@
         <div class="grid-3">
           <div v-for="cat in categories" :key="cat.id" class="category-card"
                @click="$router.push({ path: '/cameras', query: { categoryId: cat.id } })">
-            <div class="cat-icon">{{ catIcons[cat.id] || '📷' }}</div>
+            <div class="cat-icon">
+              <component :is="catIcons[cat.id] || Camera" :size="36" :stroke-width="1.5" />
+            </div>
             <h3>{{ cat.name }}</h3>
             <p>{{ cat.description }}</p>
           </div>
@@ -36,8 +38,10 @@
         <div class="grid-4">
           <div v-for="cam in hotCameras" :key="cam.id" class="camera-card"
                @click="$router.push(`/cameras/${cam.id}`)">
-            <div class="card-image" :style="{ background: camColors[cam.id % 5] }">
-              <div class="card-image-text">{{ cam.brand }}</div>
+            <div class="card-image">
+              <img v-if="cam.coverImage" :src="cam.coverImage" :alt="cam.name"
+                   @error="(e: any) => e.target.style.display='none'" />
+              <div v-else class="card-image-text">{{ cam.brand }}</div>
             </div>
             <div class="card-body">
               <div class="card-title">{{ cam.name }}</div>
@@ -55,8 +59,10 @@
         <h2 class="section-title">为什么选择光影租赁</h2>
         <p class="section-subtitle">专注品质，用心服务每一位摄影爱好者</p>
         <div class="grid-4">
-          <div class="advantage-card" v-for="adv in advantages" :key="adv.icon">
-            <div class="adv-icon">{{ adv.icon }}</div>
+          <div class="advantage-card" v-for="adv in advantages" :key="adv.title">
+            <div class="adv-icon">
+              <component :is="adv.icon" :size="36" :stroke-width="1.5" />
+            </div>
             <h3>{{ adv.title }}</h3>
             <p>{{ adv.desc }}</p>
           </div>
@@ -69,18 +75,29 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { getCameras, getCategories } from '@/api'
+import {
+  Camera, Aperture, Image, Waves, Telescope, Clapperboard,
+  BadgeCheck, Truck, Coins, ShieldCheck
+} from 'lucide-vue-next'
 
 const heroImg = 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1600&q=80'
 const categories = ref<any[]>([])
 const hotCameras = ref<any[]>([])
 
-const catIcons: Record<number, string> = { 1:'📸', 2:'🎞️', 3:'🖼️', 4:'🏄', 5:'🔭', 6:'🎬' }
-const camColors = ['#e8d5c4', '#c4d5e8', '#d5e8c4', '#e8c4d5', '#d5c4e8']
+const catIcons: Record<number, any> = {
+  1: Camera,       // 单反相机
+  2: Aperture,     // 微单相机
+  3: Image,        // 拍立得
+  4: Waves,        // 运动相机
+  5: Telescope,    // 中画幅
+  6: Clapperboard  // 胶片相机
+}
+
 const advantages = [
-  { icon: '✅', title: '正品保障', desc: '全部器材均为行货正品，定期维护保养' },
-  { icon: '🚚', title: '同城配送', desc: '支持门店自提和同城配送两种方式' },
-  { icon: '💰', title: '灵活计价', desc: '日租/周租/月租灵活选择，长租更优惠' },
-  { icon: '🛡️', title: '安心押金', desc: '归还验收通过后3天内退还全部押金' }
+  { icon: BadgeCheck,  title: '正品保障', desc: '全部器材均为行货正品，定期维护保养' },
+  { icon: Truck,       title: '同城配送', desc: '支持门店自提和同城配送两种方式' },
+  { icon: Coins,       title: '灵活计价', desc: '日租/周租/月租灵活选择，长租更优惠' },
+  { icon: ShieldCheck, title: '安心押金', desc: '归还验收通过后3天内退还全部押金' }
 ]
 
 onMounted(async () => {
@@ -99,19 +116,23 @@ onMounted(async () => {
   box-shadow: 0 2px 12px var(--color-shadow);
 }
 .category-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(139,109,75,0.14); }
-.cat-icon { font-size: 40px; margin-bottom: 12px; }
+.cat-icon { margin-bottom: 12px; display: flex; justify-content: center; color: var(--color-primary); }
 .category-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--color-text); }
 .category-card p { font-size: 14px; color: var(--color-text-secondary); }
 
-.card-image { display: flex; align-items: center; justify-content: center; height: 220px; }
-.card-image-text { font-size: 28px; font-weight: 700; color: rgba(255,255,255,0.6); letter-spacing: 2px; }
+.card-image {
+  display: flex; align-items: center; justify-content: center; height: 220px;
+  overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; background: #f0ebe4;
+}
+.card-image img { width: 100%; height: 100%; object-fit: cover; }
+.card-image-text { font-size: 28px; font-weight: 700; color: rgba(139,109,75,0.3); letter-spacing: 2px; }
 
 .advantage-card {
   text-align: center; padding: 28px 16px;
   background: var(--color-card); border-radius: var(--radius);
   box-shadow: 0 2px 12px var(--color-shadow);
 }
-.adv-icon { font-size: 36px; margin-bottom: 12px; }
+.adv-icon { margin-bottom: 12px; display: flex; justify-content: center; color: var(--color-primary); }
 .advantage-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
 .advantage-card p { font-size: 14px; color: var(--color-text-secondary); }
 </style>

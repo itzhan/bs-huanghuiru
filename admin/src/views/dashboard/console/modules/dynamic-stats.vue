@@ -2,8 +2,8 @@
   <div class="art-card h-128 p-5 mb-5 max-sm:mb-4">
     <div class="art-card-header">
       <div class="title">
-        <h4>动态</h4>
-        <p>新增<span class="text-success">+6</span></p>
+        <h4>最新动态</h4>
+        <p>今日<span class="text-success">+3</span></p>
       </div>
     </div>
 
@@ -31,49 +31,48 @@
   }
 
   /**
-   * 用户动态列表
-   * 记录用户的关注、发文、提问、兑换等各类活动
+   * 相机租赁系统最新动态
    */
   const list = reactive<DynamicItem[]>([
     {
-      username: '中小鱼',
-      type: '关注了',
-      target: '誶誶淰'
+      username: '王小明',
+      type: '创建了新订单',
+      target: '佳能 EOS R5 (日租3天)'
     },
     {
-      username: '何小荷',
-      type: '发表文章',
-      target: 'Vue3 + Typescript + Vite 项目实战笔记'
+      username: '李维修',
+      type: '完成了维护检查',
+      target: '索尼 A7M4 - 传感器清洁'
     },
     {
-      username: '中小鱼',
-      type: '关注了',
-      target: '誶誶淰'
+      username: '张芳',
+      type: '归还了设备',
+      target: '富士 X-T5 - 完好'
     },
     {
-      username: '何小荷',
-      type: '发表文章',
-      target: 'Vue3 + Typescript + Vite 项目实战笔记'
+      username: '管理员',
+      type: '处理了退款',
+      target: '订单 ORD20260301002 ¥580.00'
     },
     {
-      username: '誶誶淰',
-      type: '提出问题',
-      target: '主题可以配置吗'
+      username: '赵静',
+      type: '支付了订单',
+      target: '尼康 Z8 ¥2,800.00(微信)'
     },
     {
-      username: '发呆草',
-      type: '兑换了物品',
-      target: '《奇特的一生》'
+      username: '刘伟',
+      type: '预约了租赁',
+      target: '徕卡 Q3 (周租1周)'
     },
     {
-      username: '甜筒',
-      type: '关闭了问题',
-      target: '发呆草'
+      username: '陈技师',
+      type: '提交了维护记录',
+      target: '佳能 EOS R6 II - 固件升级'
     },
     {
-      username: '冷月呆呆',
-      type: '兑换了物品',
-      target: '《高效人士的七个习惯》'
+      username: '周明',
+      type: '取消了订单',
+      target: '哈苏 X2D 100C - 行程变更'
     }
   ])
 </script>

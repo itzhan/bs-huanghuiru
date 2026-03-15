@@ -20,12 +20,14 @@
           <el-tag :type="row.status === 1 ? 'success' : 'warning'">{{ row.status === 1 ? '已完成' : '进行中' }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="操作" width="120">
+      <el-table-column label="操作" width="160" fixed="right">
         <template #default="{ row }">
-          <el-button size="small" @click="openDialog(row)">编辑</el-button>
-          <el-popconfirm title="确定删除?" @confirm="handleDelete(row.id)">
-            <template #reference><el-button size="small" type="danger">删除</el-button></template>
-          </el-popconfirm>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <el-button size="small" @click="openDialog(row)">编辑</el-button>
+            <el-popconfirm title="确定删除?" @confirm="handleDelete(row.id)">
+              <template #reference><el-button size="small" type="danger">删除</el-button></template>
+            </el-popconfirm>
+          </div>
         </template>
       </el-table-column>
     </el-table>

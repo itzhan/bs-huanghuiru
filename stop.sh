@@ -16,8 +16,8 @@ if [ -f "$BASE_DIR/.pids" ]; then
 fi
 
 # 额外清理端口
-lsof -ti:8080 | xargs kill -9 2>/dev/null
-lsof -ti:5173 | xargs kill -9 2>/dev/null
-lsof -ti:3000 | xargs kill -9 2>/dev/null
+lsof -ti:8110 | xargs kill -9 2>/dev/null
+lsof -ti:3016 | xargs kill -9 2>/dev/null
+lsof -ti:3010 | xargs kill -9 2>/dev/null
 
 echo "✅ 所有服务已停止"

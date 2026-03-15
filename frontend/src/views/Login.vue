@@ -3,14 +3,14 @@
     <div class="auth-card">
       <h2>登录光影租赁</h2>
       <p class="sub">欢迎回来，继续你的摄影之旅</p>
-      <a-form layout="vertical" @finish="handleLogin">
+      <a-form ref="formRef" :model="form" layout="vertical">
         <a-form-item label="用户名" name="username" :rules="[{required:true,message:'请输入用户名'}]">
           <a-input v-model:value="form.username" size="large" placeholder="请输入用户名" />
         </a-form-item>
         <a-form-item label="密码" name="password" :rules="[{required:true,message:'请输入密码'}]">
           <a-input-password v-model:value="form.password" size="large" placeholder="请输入密码" />
         </a-form-item>
-        <a-button type="primary" html-type="submit" block size="large" :loading="loading">登 录</a-button>
+        <a-button type="primary" block size="large" :loading="loading" @click="handleLogin">登 录</a-button>
       </a-form>
       <p class="link">还没有账号？<router-link to="/register">立即注册</router-link></p>
     </div>
@@ -29,8 +29,14 @@ const route = useRoute()
 const userStore = useUserStore()
 const loading = ref(false)
 const form = reactive({ username: '', password: '' })
+const formRef = ref()
 
 async function handleLogin() {
+  try {
+    await formRef.value.validate()
+  } catch {
+    return
+  }
   loading.value = true
   try {
     const res: any = await login(form)

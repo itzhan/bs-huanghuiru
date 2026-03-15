@@ -34,41 +34,40 @@
   }
 
   /**
-   * 卡片统计数据列表
-   * 展示总访问次数、在线访客数、点击量和新用户等核心数据指标
+   * 相机租赁系统核心数据指标
    */
   const dataList = reactive<CardDataItem[]>([
     {
-      des: '总访问次数',
-      icon: 'ri:pie-chart-line',
+      des: '总订单数',
+      icon: 'ri:file-list-3-line',
       startVal: 0,
       duration: 1000,
-      num: 9120,
-      change: '+20%'
+      num: 20,
+      change: '+15%'
     },
     {
-      des: '在线访客数',
+      des: '在租设备数',
+      icon: 'ri:camera-line',
+      startVal: 0,
+      duration: 1000,
+      num: 8,
+      change: '+25%'
+    },
+    {
+      des: '注册用户数',
       icon: 'ri:group-line',
       startVal: 0,
       duration: 1000,
-      num: 182,
-      change: '+10%'
+      num: 13,
+      change: '+38%'
     },
     {
-      des: '点击量',
-      icon: 'ri:fire-line',
+      des: '本月营收(元)',
+      icon: 'ri:money-cny-circle-line',
       startVal: 0,
       duration: 1000,
-      num: 9520,
-      change: '-12%'
-    },
-    {
-      des: '新用户',
-      icon: 'ri:progress-2-line',
-      startVal: 0,
-      duration: 1000,
-      num: 156,
-      change: '+30%'
+      num: 52680,
+      change: '+18%'
     }
   ])
 </script>

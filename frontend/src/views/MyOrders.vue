@@ -46,12 +46,14 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { getMyOrders, cancelOrder, payOrder } from '@/api'
 import { message } from 'ant-design-vue'
 
+const route = useRoute()
 const orders = ref<any[]>([])
 const loading = ref(false)
-const activeTab = ref('')
+const activeTab = ref((route.query.tab as string) || '')
 const page = ref(1)
 const size = ref(10)
 const total = ref(0)

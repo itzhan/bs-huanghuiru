@@ -1,149 +1,73 @@
 import { AppRouteRecord } from '@/types/router'
 
-export const systemRoutes: AppRouteRecord = {
-  path: '/system',
-  name: 'System',
+// 仅保留用户管理作为独立顶级菜单
+export const userRoutes: AppRouteRecord = {
+  name: 'UserManage',
+  path: '/user',
   component: '/index/index',
   meta: {
-    title: 'menus.system.title',
-    icon: 'ri:user-3-line',
-    roles: ['R_SUPER', 'R_ADMIN']
+    title: '用户管理',
+    icon: 'ri:user-line',
+    roles: ['R_ADMIN']
   },
   children: [
     {
-      path: 'user',
-      name: 'User',
-      component: '/system/user',
+      path: 'list',
+      name: 'UserList',
+      component: '/user/list',
       meta: {
-        title: 'menus.system.user',
-        icon: 'ri:user-line',
+        title: '用户列表',
+        icon: 'ri:team-line',
         keepAlive: true,
-        roles: ['R_SUPER', 'R_ADMIN']
+        roles: ['R_ADMIN']
+      }
+    }
+  ]
+}
+
+// 异常页面路由（隐藏菜单，仅供路由跳转使用）
+export const exceptionRoutes: AppRouteRecord = {
+  path: '/exception',
+  name: 'Exception',
+  component: '/index/index',
+  meta: {
+    title: '异常页面',
+    icon: 'ri:error-warning-line',
+    isHide: true
+  },
+  children: [
+    {
+      path: '403',
+      name: 'Exception403',
+      component: '/exception/403',
+      meta: {
+        title: '403',
+        keepAlive: true,
+        isHideTab: true,
+        isFullPage: true
       }
     },
     {
-      path: 'role',
-      name: 'Role',
-      component: '/system/role',
+      path: '404',
+      name: 'Exception404',
+      component: '/exception/404',
       meta: {
-        title: 'menus.system.role',
-        icon: 'ri:user-settings-line',
+        title: '404',
         keepAlive: true,
-        roles: ['R_SUPER']
+        isHideTab: true,
+        isFullPage: true
       }
     },
     {
-      path: 'user-center',
-      name: 'UserCenter',
-      component: '/system/user-center',
+      path: '500',
+      name: 'Exception500',
+      component: '/exception/500',
       meta: {
-        title: 'menus.system.userCenter',
-        icon: 'ri:user-line',
-        isHide: true,
+        title: '500',
         keepAlive: true,
-        isHideTab: true
+        isHideTab: true,
+        isFullPage: true
       }
-    },
-    {
-      path: 'menu',
-      name: 'Menus',
-      component: '/system/menu',
-      meta: {
-        title: 'menus.system.menu',
-        icon: 'ri:menu-line',
-        keepAlive: true,
-        roles: ['R_SUPER'],
-        authList: [
-          { title: '新增', authMark: 'add' },
-          { title: '编辑', authMark: 'edit' },
-          { title: '删除', authMark: 'delete' }
-        ]
-      }
-    },
-    {
-      path: 'nested',
-      name: 'Nested',
-      component: '',
-      meta: {
-        title: 'menus.system.nested',
-        icon: 'ri:menu-unfold-3-line',
-        keepAlive: true
-      },
-      children: [
-        {
-          path: 'menu1',
-          name: 'NestedMenu1',
-          component: '/system/nested/menu1',
-          meta: {
-            title: 'menus.system.menu1',
-            icon: 'ri:align-justify',
-            keepAlive: true
-          }
-        },
-        {
-          path: 'menu2',
-          name: 'NestedMenu2',
-          component: '',
-          meta: {
-            title: 'menus.system.menu2',
-            icon: 'ri:align-justify',
-            keepAlive: true
-          },
-          children: [
-            {
-              path: 'menu2-1',
-              name: 'NestedMenu2-1',
-              component: '/system/nested/menu2',
-              meta: {
-                title: 'menus.system.menu21',
-                icon: 'ri:align-justify',
-                keepAlive: true
-              }
-            }
-          ]
-        },
-        {
-          path: 'menu3',
-          name: 'NestedMenu3',
-          component: '',
-          meta: {
-            title: 'menus.system.menu3',
-            icon: 'ri:align-justify',
-            keepAlive: true
-          },
-          children: [
-            {
-              path: 'menu3-1',
-              name: 'NestedMenu3-1',
-              component: '/system/nested/menu3',
-              meta: {
-                title: 'menus.system.menu31',
-                keepAlive: true
-              }
-            },
-            {
-              path: 'menu3-2',
-              name: 'NestedMenu3-2',
-              component: '',
-              meta: {
-                title: 'menus.system.menu32',
-                keepAlive: true
-              },
-              children: [
-                {
-                  path: 'menu3-2-1',
-                  name: 'NestedMenu3-2-1',
-                  component: '/system/nested/menu3/menu3-2',
-                  meta: {
-                    title: 'menus.system.menu321',
-                    keepAlive: true
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      ]
     }
   ]
 }

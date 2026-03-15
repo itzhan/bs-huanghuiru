@@ -2,8 +2,8 @@
   <div class="art-card p-5 h-128 overflow-hidden mb-5 max-sm:mb-4">
     <div class="art-card-header">
       <div class="title">
-        <h4>新用户</h4>
-        <p>这个月增长<span class="text-success">+20%</span></p>
+        <h4>近期订单</h4>
+        <p>本月增长<span class="text-success">+20%</span></p>
       </div>
       <ElRadioGroup v-model="radio2">
         <ElRadioButton value="本月" label="本月"></ElRadioButton>
@@ -21,30 +21,25 @@
       :header-cell-style="{ background: 'transparent' }"
     >
       <template #default>
-        <ElTableColumn label="头像" prop="avatar" width="150px">
+        <ElTableColumn label="用户" prop="username" width="140px">
           <template #default="scope">
             <div style="display: flex; align-items: center">
-              <img class="size-9 rounded-lg" :src="scope.row.avatar" alt="avatar" />
+              <div class="size-9 rounded-lg flex-cc text-white font-medium text-sm" :style="{ background: scope.row.color }">
+                {{ scope.row.username[0] }}
+              </div>
               <span class="ml-2">{{ scope.row.username }}</span>
             </div>
           </template>
         </ElTableColumn>
-        <ElTableColumn label="地区" prop="province" />
-        <ElTableColumn label="性别" prop="avatar">
+        <ElTableColumn label="相机" prop="camera" />
+        <ElTableColumn label="状态" prop="status">
           <template #default="scope">
-            <div style="display: flex; align-items: center">
-              <span style="margin-left: 10px">{{ scope.row.sex === 1 ? '男' : '女' }}</span>
-            </div>
+            <ElTag :type="scope.row.statusType" size="small">{{ scope.row.status }}</ElTag>
           </template>
         </ElTableColumn>
-        <ElTableColumn label="进度" width="240">
+        <ElTableColumn label="金额" width="120">
           <template #default="scope">
-            <ElProgress
-              :percentage="scope.row.pro"
-              :color="scope.row.color"
-              :stroke-width="4"
-              :aria-label="`${scope.row.username}的完成进度: ${scope.row.pro}%`"
-            />
+            <span class="font-medium">¥{{ scope.row.amount }}</span>
           </template>
         </ElTableColumn>
       </template>
@@ -53,110 +48,70 @@
 </template>
 
 <script setup lang="ts">
-  import avatar1 from '@/assets/images/avatar/avatar1.webp'
-  import avatar2 from '@/assets/images/avatar/avatar2.webp'
-  import avatar3 from '@/assets/images/avatar/avatar3.webp'
-  import avatar4 from '@/assets/images/avatar/avatar4.webp'
-  import avatar5 from '@/assets/images/avatar/avatar5.webp'
-  import avatar6 from '@/assets/images/avatar/avatar6.webp'
-
-  interface UserTableItem {
+  interface OrderTableItem {
     username: string
-    province: string
-    sex: 0 | 1
-    age: number
-    percentage: number
-    pro: number
+    camera: string
+    status: string
+    statusType: string
+    amount: string
     color: string
-    avatar: string
   }
-
-  const ANIMATION_DELAY = 100
 
   const radio2 = ref('本月')
 
   /**
-   * 新用户表格数据
-   * 包含用户基本信息和完成进度
+   * 近期订单列表
    */
-  const tableData = reactive<UserTableItem[]>([
+  const tableData = reactive<OrderTableItem[]>([
     {
-      username: '中小鱼',
-      province: '北京',
-      sex: 0,
-      age: 22,
-      percentage: 60,
-      pro: 0,
-      color: 'var(--art-primary)',
-      avatar: avatar1
+      username: '王小明',
+      camera: '佳能 EOS R5',
+      status: '租赁中',
+      statusType: 'success',
+      amount: '1,600',
+      color: 'var(--art-primary)'
     },
     {
-      username: '何小荷',
-      province: '深圳',
-      sex: 1,
-      age: 21,
-      percentage: 20,
-      pro: 0,
-      color: 'var(--art-secondary)',
-      avatar: avatar2
+      username: '张芳',
+      camera: '富士 X-T5',
+      status: '已归还',
+      statusType: 'info',
+      amount: '580',
+      color: 'var(--art-secondary)'
     },
     {
-      username: '誶誶淰',
-      province: '上海',
-      sex: 1,
-      age: 23,
-      percentage: 60,
-      pro: 0,
-      color: 'var(--art-warning)',
-      avatar: avatar3
+      username: '赵静',
+      camera: '尼康 Z8',
+      status: '待取机',
+      statusType: 'warning',
+      amount: '2,800',
+      color: 'var(--art-warning)'
     },
     {
-      username: '发呆草',
-      province: '长沙',
-      sex: 0,
-      age: 28,
-      percentage: 50,
-      pro: 0,
-      color: 'var(--art-info)',
-      avatar: avatar4
+      username: '刘伟',
+      camera: '徕卡 Q3',
+      status: '待支付',
+      statusType: 'danger',
+      amount: '3,500',
+      color: 'var(--art-info)'
     },
     {
-      username: '甜筒',
-      province: '浙江',
-      sex: 1,
-      age: 26,
-      percentage: 70,
-      pro: 0,
-      color: 'var(--art-error)',
-      avatar: avatar5
+      username: '陈露',
+      camera: '索尼 A7M4',
+      status: '已完成',
+      statusType: '',
+      amount: '450',
+      color: 'var(--art-error)'
     },
     {
-      username: '冷月呆呆',
-      province: '湖北',
-      sex: 1,
-      age: 25,
-      percentage: 90,
-      pro: 0,
-      color: 'var(--art-success)',
-      avatar: avatar6
+      username: '周明',
+      camera: '哈苏 X2D',
+      status: '已取消',
+      statusType: 'info',
+      amount: '6,800',
+      color: 'var(--art-success)'
     }
   ])
-
-  /**
-   * 添加进度条动画效果
-   * 延迟后将进度值从 0 更新到目标百分比，触发动画
-   */
-  const addAnimation = (): void => {
-    setTimeout(() => {
-      tableData.forEach((item) => {
-        item.pro = item.percentage
-      })
-    }, ANIMATION_DELAY)
-  }
-
-  onMounted(() => {
-    addAnimation()
-  })
 </script>
 
 <style lang="scss" scoped>

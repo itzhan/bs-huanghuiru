@@ -8,8 +8,10 @@
 
     <div class="detail-grid">
       <!-- 左：图片 -->
-      <div class="detail-image" :style="{ background: colors[camera.id % 5] }">
-        <div class="image-text">{{ camera.brand }}<br/>{{ camera.model }}</div>
+      <div class="detail-image">
+        <img v-if="camera.coverImage" :src="camera.coverImage" :alt="camera.name"
+             @error="(e: any) => e.target.style.display='none'" />
+        <div v-else class="image-text">{{ camera.brand }}<br/>{{ camera.model }}</div>
       </div>
       <!-- 右：信息 -->
       <div class="detail-info">
@@ -132,8 +134,10 @@ async function handleBook() {
 .detail-image {
   border-radius: var(--radius); height: 480px;
   display: flex; align-items: center; justify-content: center;
+  overflow: hidden; background: #f0ebe4;
 }
-.image-text { font-size: 36px; font-weight: 700; color: rgba(255,255,255,0.5); text-align: center; line-height: 1.4; }
+.detail-image img { width: 100%; height: 100%; object-fit: cover; }
+.image-text { font-size: 36px; font-weight: 700; color: rgba(139,109,75,0.3); text-align: center; line-height: 1.4; }
 .detail-info h1 { font-size: 28px; margin-bottom: 12px; }
 .info-row {
   display: flex; justify-content: space-between; padding: 10px 0;

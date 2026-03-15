@@ -19,19 +19,19 @@
         <h3 style="margin-bottom:16px">快捷操作</h3>
         <div class="quick-actions">
           <div class="quick-card" @click="$router.push('/cameras')">
-            <div class="q-icon">📷</div>
+            <div class="q-icon"><Camera :size="28" :stroke-width="1.5" /></div>
             <span>浏览器材</span>
           </div>
           <div class="quick-card" @click="$router.push('/my-orders')">
-            <div class="q-icon">📋</div>
+            <div class="q-icon"><ClipboardList :size="28" :stroke-width="1.5" /></div>
             <span>我的订单</span>
           </div>
           <div class="quick-card" @click="$router.push({ path: '/my-orders', query: { tab: '0' } })">
-            <div class="q-icon">💳</div>
+            <div class="q-icon"><CreditCard :size="28" :stroke-width="1.5" /></div>
             <span>待付款</span>
           </div>
           <div class="quick-card" @click="$router.push({ path: '/my-orders', query: { tab: '2' } })">
-            <div class="q-icon">📸</div>
+            <div class="q-icon"><Aperture :size="28" :stroke-width="1.5" /></div>
             <span>使用中</span>
           </div>
         </div>
@@ -43,6 +43,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useUserStore } from '@/store/user'
+import { Camera, ClipboardList, CreditCard, Aperture } from 'lucide-vue-next'
+
 const userStore = useUserStore()
 const roleText = computed(() => {
   const map: Record<string, string> = { ADMIN: '管理员', MAINTAINER: '维护员', USER: '普通用户' }
@@ -76,7 +78,7 @@ const roleText = computed(() => {
   box-shadow: 0 2px 12px var(--color-shadow);
 }
 .quick-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(139,109,75,0.14); }
-.q-icon { font-size: 32px; margin-bottom: 8px; }
+.q-icon { margin-bottom: 8px; display: flex; justify-content: center; color: var(--color-primary); }
 .quick-card span { font-size: 15px; font-weight: 500; }
 
 @media (max-width: 768px) { .profile-grid { grid-template-columns: 1fr; } }

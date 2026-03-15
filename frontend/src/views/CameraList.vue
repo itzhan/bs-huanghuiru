@@ -16,8 +16,10 @@
     <a-spin :spinning="loading">
       <div class="grid-4" v-if="cameras.length">
         <div v-for="cam in cameras" :key="cam.id" class="camera-card" @click="$router.push(`/cameras/${cam.id}`)">
-          <div class="card-image" :style="{ background: colors[cam.id % 5] }">
-            <div class="card-image-text">{{ cam.brand }}</div>
+          <div class="card-image">
+            <img v-if="cam.coverImage" :src="cam.coverImage" :alt="cam.name"
+                 @error="(e: any) => e.target.style.display='none'" />
+            <div v-else class="card-image-text">{{ cam.brand }}</div>
           </div>
           <div class="card-body">
             <div class="card-title">{{ cam.name }}</div>
@@ -74,6 +76,7 @@ async function loadData() {
 
 <style scoped>
 .filter-bar { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
-.card-image { display: flex; align-items: center; justify-content: center; height: 220px; }
-.card-image-text { font-size: 28px; font-weight: 700; color: rgba(255,255,255,0.6); letter-spacing: 2px; }
+.card-image { display: flex; align-items: center; justify-content: center; height: 220px; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; background: #f0ebe4; }
+.card-image img { width: 100%; height: 100%; object-fit: cover; }
+.card-image-text { font-size: 28px; font-weight: 700; color: rgba(139,109,75,0.3); letter-spacing: 2px; }
 </style>
